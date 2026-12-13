@@ -96,6 +96,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: clip;
 }
 
 body {
@@ -116,7 +117,7 @@ body::before {
     width: 100%;
     height: 100%;
     background-image: linear-gradient(135deg, rgba(var(--bg-main-rgb), 0.85) 0%, rgba(var(--bg-main-rgb), 0.5) 100%), url("governance_hero.png");
-    background-attachment: fixed;
+    background-attachment: scroll;
     background-size: cover;
     background-position: center right;
     z-index: -2;
@@ -2978,6 +2979,7 @@ body.modal-open {
         left: 0;
         width: 100%;
         height: calc(100vh - 5rem);
+        height: calc(100dvh - 5rem);
         background: var(--bg-header);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
@@ -2993,6 +2995,8 @@ body.modal-open {
         transition: transform var(--transition-base), opacity var(--transition-base);
         z-index: 999;
         border-bottom: 1px solid var(--border-color);
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
     
     .main-nav.open {
@@ -11052,65 +11056,7 @@ input:checked + .switch-slider:before {
     font-weight: 600;
 }
 
-/* ==========================================================================
-   120Hz & 120fps Smoothness Optimization Rules (GPU Layer Promotion)
-   ========================================================================== */
-
-/* 1. Scroll Reveal Hardware Acceleration */
-.reveal {
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-    transform: translate3d(0, 30px, 0);
-}
-.reveal.active {
-    transform: translate3d(0, 0, 0);
-}
-
-/* 2. Interactive Components Layer Promotion */
-.job-card,
-.result-card,
-.scheme-card,
-.stat-card,
-.quick-action-card,
-.service-card,
-.user-profile-trigger,
-.bell-trigger,
-.theme-switch,
-.sidebar-btn,
-.btn {
-    will-change: transform, opacity, box-shadow;
-    backface-visibility: hidden;
-    transform: translateZ(0); /* Force GPU compositing */
-}
-
-/* 3. Dropdown Menu and Overlays Optimization */
-.user-profile-dropdown,
-.notification-dropdown,
-.modal-content,
-.search-suggestions-box,
-.chatbot-container {
-    will-change: transform, opacity;
-    backface-visibility: hidden;
-    transform: translate3d(0, 0, 0);
-}
-
-/* 4. Scrolling Containers Layout Isolation */
-.news-list,
-.notification-list,
-.table-responsive-wrapper,
-.search-results-list {
-    will-change: transform;
-    backface-visibility: hidden;
-    transform: translate3d(0, 0, 0);
-    contain: content; /* Isolates layout, style, paint rendering boundaries */
-}
-
-/* 5. Dashboard Tab Isolation for fast rendering */
-.dashboard-tab-content {
-    contain: content;
-}
-
-/* 6. Grievance Image Upload Area styling */
+/* Grievance Image Upload Area styling */
 .grievance-upload-zone {
     border: 2px dashed var(--border-color);
     background: rgba(255, 255, 255, 0.02);
@@ -11124,7 +11070,6 @@ input:checked + .switch-slider:before {
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.5rem;
-    will-change: transform, border-color, background;
 }
 .grievance-upload-zone:hover {
     border-color: var(--primary-color);
@@ -11332,4 +11277,204 @@ body.light-theme .admin-select-card:hover {
     font-size: 0.8rem;
     color: var(--text-primary);
     line-height: 1.4;
+}
+
+/* Responsive sizing and lower-cost effects on touch-sized screens. */
+img,
+video {
+    max-width: 100%;
+}
+
+@media (max-width: 1200px) {
+    .header-actions > .lang-selector {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .container {
+        padding-inline: 1rem;
+    }
+
+    .bg-shape {
+        display: none;
+        animation: none;
+    }
+
+    body::before {
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    .glass-panel,
+    .glass-header,
+    .main-nav {
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+    }
+
+    .header-container {
+        padding-inline: 0.75rem;
+    }
+
+    .glass-header > .header-container {
+        padding-inline: 0.75rem;
+    }
+
+    .hero-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .search-container-main,
+    .search-bar-wrapper,
+    .search-bar-wrapper input {
+        min-width: 0;
+    }
+
+    .modal-overlay {
+        height: 100vh;
+        height: 100dvh;
+        padding: 0.75rem;
+    }
+
+    .modal-content,
+    .auth-modal-content {
+        max-height: calc(100vh - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
+        border-radius: 1.25rem;
+    }
+
+    .portal-overlay-fullscreen {
+        height: 100vh;
+        height: 100dvh;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding-inline: 0.875rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 8vw, 2.5rem);
+    }
+
+    .search-container-main {
+        max-width: 100%;
+    }
+
+    .search-bar-wrapper {
+        flex-wrap: wrap;
+        border-radius: 1rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .search-bar-wrapper input {
+        width: auto;
+        font-size: 1rem;
+    }
+
+    #heroSearchBtn {
+        flex: 1 0 100%;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    #jobs .jobs-grid,
+    #results .results-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .job-card,
+    .result-card {
+        min-width: 0;
+        padding: 1.25rem;
+    }
+
+    .job-footer,
+    .result-footer {
+        flex-wrap: wrap;
+    }
+
+    .glass-header {
+        width: calc(100% - 1rem);
+        top: 0.5rem;
+    }
+
+    .header-container {
+        height: 3.75rem;
+    }
+
+    .header-actions {
+        gap: 0.35rem;
+    }
+
+    .theme-switch {
+        width: 56px;
+    }
+
+    [data-theme="dark"] .theme-switch-slider {
+        transform: translateX(24px);
+    }
+
+    #headerSignInBtn {
+        padding-inline: 0.65rem !important;
+        font-size: 0.72rem !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .glass-header > .header-container {
+        height: auto;
+        min-height: 3.75rem;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding-block: 0.5rem;
+    }
+
+    .header-actions {
+        margin-left: auto;
+    }
+
+    .main-nav {
+        top: 7rem;
+        height: calc(100vh - 7rem);
+        height: calc(100dvh - 7rem);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-newsletter {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
